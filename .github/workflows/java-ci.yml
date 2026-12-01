@@ -1,0 +1,31 @@
+name: Java CI/CD
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v5
+
+    - name: Setup Java
+      uses: actions/setup-java@v5
+      with:
+        distribution: temurin
+        java-version: '21'
+
+    - name: Compile Java
+      run: javac App.java
+
+    - name: Create JAR
+      run: jar cfe app.jar App App.class
+
+    - name: Upload Artifact
+      uses: actions/upload-artifact@v6
+      with:
+        name: java-application
+        path: app.jar
